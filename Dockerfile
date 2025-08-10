@@ -1,18 +1,23 @@
+#Base image (OS)
+
 FROM node:18-alpine
 
-# Set the working directory
+#set work dir for app	
+
 WORKDIR /app
 
-# Copy package files and install dependencies
-COPY package*.json ./
-RUN npm install
+#copy code from host to container
 
-# Copy the entire project and build the application
 COPY . .
-RUN npm run build
 
-# Expose the application port
+#code build and install 
+
+RUN npm install && npm run build
+
+#Expose the running port number
+
 EXPOSE 3000
 
-# Start the application
-CMD ["npm", "start"]
+#Keep runing app / Serve the app
+
+CMD ["npm", "run", "dev"]
